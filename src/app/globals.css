@@ -1,0 +1,278 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+  --radius-4xl: calc(var(--radius) + 16px);
+  --font-sans:
+    'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', ui-sans-serif,
+    system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto,
+    'Helvetica Neue', Arial, sans-serif;
+  --font-mono:
+    ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono',
+    'Courier New', monospace;
+  --font-serif:
+    'Noto Serif SC', 'Songti SC', 'SimSun', ui-serif, Georgia, Cambria,
+    'Times New Roman', Times, serif;
+}
+
+:root {
+  --radius: 0.625rem;
+  /* 校园团膳系统配色 */
+  --primary: #FF6B35;
+  --primary-foreground: #FFFFFF;
+  --secondary: #4ECDC4;
+  --secondary-foreground: #FFFFFF;
+  --accent: #FFE66D;
+  --accent-foreground: #2C3E50;
+  --success: #2ECC71;
+  --warning: #F39C12;
+  --destructive: #E74C3C;
+  --background: #FAFAFA;
+  --foreground: #2C3E50;
+  --card: #FFFFFF;
+  --card-foreground: #2C3E50;
+  --popover: #FFFFFF;
+  --popover-foreground: #2C3E50;
+  --muted: #F0F0F0;
+  --muted-foreground: #7F8C8D;
+  --border: #E8E8E8;
+  --input: #E8E8E8;
+  --ring: #FF6B35;
+  --chart-1: #FF6B35;
+  --chart-2: #4ECDC4;
+  --chart-3: #FFE66D;
+  --chart-4: #2ECC71;
+  --chart-5: #E74C3C;
+  --sidebar: #FFFFFF;
+  --sidebar-foreground: #2C3E50;
+  --sidebar-primary: #FF6B35;
+  --sidebar-primary-foreground: #FFFFFF;
+  --sidebar-accent: #FFF5F0;
+  --sidebar-accent-foreground: #FF6B35;
+  --sidebar-border: #E8E8E8;
+  --sidebar-ring: #FF6B35;
+}
+
+.dark {
+  --background: #1a1a2e;
+  --foreground: #ECEFF1;
+  --card: #16213e;
+  --card-foreground: #ECEFF1;
+  --popover: #16213e;
+  --popover-foreground: #ECEFF1;
+  --primary: #FF8A5B;
+  --primary-foreground: #FFFFFF;
+  --secondary: #6EE7DE;
+  --secondary-foreground: #16213e;
+  --muted: #2a2a4a;
+  --muted-foreground: #90A4AE;
+  --accent: #FFE66D;
+  --accent-foreground: #16213e;
+  --destructive: #EF5350;
+  --border: #2a2a4a;
+  --input: #2a2a4a;
+  --ring: #FF8A5B;
+  --chart-1: #FF8A5B;
+  --chart-2: #6EE7DE;
+  --chart-3: #FFE66D;
+  --chart-4: #4CAF50;
+  --chart-5: #EF5350;
+  --sidebar: #16213e;
+  --sidebar-foreground: #ECEFF1;
+  --sidebar-primary: #FF8A5B;
+  --sidebar-primary-foreground: #FFFFFF;
+  --sidebar-accent: #2a2a4a;
+  --sidebar-accent-foreground: #FF8A5B;
+  --sidebar-border: #2a2a4a;
+  --sidebar-ring: #FF8A5B;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+body {
+  @apply font-sans antialiased;
+}
+
+/* 自定义滚动条 */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--muted);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--muted-foreground);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--foreground);
+}
+
+/* 动画类 */
+.animate-fade-in {
+  animation: fadeIn 0.3s ease-out;
+}
+
+.animate-slide-up {
+  animation: slideUp 0.3s ease-out;
+}
+
+.animate-scale-in {
+  animation: scaleIn 0.2s ease-out;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes scaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes bounce {
+  0%, 100% {
+    transform: translateY(-5%);
+    animation-timing-function: cubic-bezier(0.8, 0, 1, 1);
+  }
+  50% {
+    transform: translateY(0);
+    animation-timing-function: cubic-bezier(0, 0, 0.2, 1);
+  }
+}
+
+.animate-bounce-subtle {
+  animation: bounce 0.5s ease-in-out;
+}
+
+/* 数字字体 */
+.font-number {
+  font-family: 'DIN Alternate', 'Roboto', ui-monospace, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+/* 卡片悬浮效果 */
+.card-hover {
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.card-hover:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+}
+
+/* 按钮点击效果 */
+.btn-press:active {
+  transform: scale(0.98);
+}
+
+/* 渐变背景 */
+.bg-gradient-primary {
+  background: linear-gradient(135deg, var(--primary) 0%, #FF8A5B 100%);
+}
+
+.bg-gradient-success {
+  background: linear-gradient(135deg, var(--success) 0%, #27AE60 100%);
+}
+
+/* 状态颜色 */
+.status-open {
+  color: var(--success);
+}
+
+.status-closed {
+  color: var(--destructive);
+}
+
+.status-maintenance {
+  color: var(--warning);
+}
+
+/* 标签样式 */
+.tag-hot {
+  background: linear-gradient(135deg, #FF6B35 0%, #FF8A5B 100%);
+  color: white;
+}
+
+.tag-new {
+  background: linear-gradient(135deg, #4ECDC4 0%, #6EE7DE 100%);
+  color: white;
+}
+
+.tag-recommend {
+  background: linear-gradient(135deg, #FFE66D 0%, #FFD93D 100%);
+  color: #2C3E50;
+}
